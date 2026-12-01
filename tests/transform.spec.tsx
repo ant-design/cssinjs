@@ -386,6 +386,25 @@ describe('transform', () => {
 
         testPx2rem(options, css, expected);
       });
+
+      it('should preserve media queries when key is unchanged', () => {
+        const options = {
+          mediaQuery: true,
+        };
+
+        const css: CSSInterpolation = {
+          '@media only screen and (min-width: 1px)': {
+            '.rule': {
+              fontSize: '16px',
+            },
+          },
+        };
+
+        const expected =
+          '@media only screen and (min-width: 1px){.rule{font-size:1rem;}}';
+
+        testPx2rem(options, css, expected);
+      });
     });
   });
 });
