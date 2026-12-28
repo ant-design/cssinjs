@@ -144,6 +144,9 @@ describe('transform', () => {
         borderBottomLeftRadius: '28px 6px',
         borderBottomRightRadius: '5% 30%',
       });
+
+      const styleText = document.head.querySelector('style')?.innerHTML;
+      expect(styleText).toContain('border-top-right-radius:12px 40px!important');
     });
 
     it('should not split calc', () => {
