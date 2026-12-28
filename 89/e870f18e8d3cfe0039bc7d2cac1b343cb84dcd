@@ -1,0 +1,14 @@
+package.json
+  h_61c46a2c94878e 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "89e870f18e8d3cfe0039bc7d2cac1b343cb84dcd",
+  "prompts": {},
+  "humans": {
+    "h_61c46a2c94878e": {
+      "author": "二货机器人 <smith3816@gmail.com>"
+    }
+  }
+}
