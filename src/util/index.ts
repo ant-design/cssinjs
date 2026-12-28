@@ -2,7 +2,7 @@ import hash from '@emotion/hash';
 import { canUseDom, removeCSS, updateCSS } from '@rc-component/util';
 import type { HashPriority } from '../StyleContext';
 import { ATTR_MARK, ATTR_TOKEN } from '../StyleContext';
-import { Theme } from '../theme';
+import Theme from '../theme/Theme';
 
 // Create a cache for memo concat
 type NestWeakMap<T> = WeakMap<object, NestWeakMap<T> | T>;
