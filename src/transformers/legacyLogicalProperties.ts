@@ -149,8 +149,8 @@ const transform: Transformer = {
             clone[matchKey] = wrapImportantAndSkipCheck(value, important);
           });
         } else if (matchValue.length === 1) {
-          // Handle like `marginBlockStart` => `marginTop`
-          clone[matchValue[0]] = wrapImportantAndSkipCheck(values[0], important);
+          // A single property can have two radii. The original value already includes any !important.
+          clone[matchValue[0]] = wrapImportantAndSkipCheck(value, false);
         } else if (matchValue.length === 2) {
           // Handle like `marginBlock` => `marginTop` & `marginBottom`
           matchValue.forEach((matchKey, index) => {
