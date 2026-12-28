@@ -63,8 +63,10 @@ const transform = (options: Options = {}): Transformer => {
       if (mergedKey.startsWith('@') && mergedKey.includes('px') && mediaQuery) {
         const newKey = key.replace(pxRegex, pxReplace);
 
-        clone[newKey] = clone[key];
-        delete clone[key];
+        if (newKey !== key) {
+          clone[newKey] = clone[key];
+          delete clone[key];
+        }
       }
     });
 
