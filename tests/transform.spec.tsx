@@ -124,6 +124,28 @@ describe('transform', () => {
       });
     });
 
+    it('preserves both radii of logical corners', () => {
+      const { container } = render(
+        <Wrapper
+          css={{
+            '.box': {
+              borderStartStartRadius: '48px 12px',
+              borderStartEndRadius: '12px 40px !important',
+              borderEndStartRadius: '28px 6px',
+              borderEndEndRadius: '5% 30%',
+            },
+          }}
+        />,
+      );
+
+      expect(container.querySelector('.box')).toHaveStyle({
+        borderTopLeftRadius: '48px 12px',
+        borderTopRightRadius: '12px 40px',
+        borderBottomLeftRadius: '28px 6px',
+        borderBottomRightRadius: '5% 30%',
+      });
+    });
+
     it('should not split calc', () => {
       const { container } = render(
         <Wrapper
